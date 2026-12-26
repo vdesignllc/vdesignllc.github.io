@@ -78,6 +78,9 @@ header.solid{background:rgba(247,244,241,.85);backdrop-filter:blur(14px);border-
 section{padding:64px 0}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
 .shead h2{font-size:clamp(32px,4.6vw,60px);max-width:18ch}
+#services .shead h2{max-width:none}
+.svcintro{max-width:60ch;margin:-12px 0 56px;color:var(--muted);font-size:20px;line-height:1.55}
+.svcintro p+p{margin-top:14px}
 
 /* ---------- marks ---------- */
 .marks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -111,6 +114,17 @@ a.mk.dark:hover .mkname{color:#fff}
 .card:hover .cscta{border-bottom-color:var(--accent);gap:10px}
 @media(max-width:560px){.cmeta{flex-direction:column;align-items:flex-start;gap:14px}.cscta{font-size:11px}}
 
+/* ---------- services list ---------- */
+.svclist{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:1px solid var(--line)}
+.svc{display:block;padding:30px 0 34px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.svc .num{display:block;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.svc h3{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.025em;margin:12px 0 10px;transition:color .25s}
+.svc p{color:var(--muted);font-size:17px;max-width:44ch}
+.svc .svclink{display:inline-flex;gap:8px;margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.svc .arw{transition:transform .25s}
+a.svc:hover h3{color:var(--accent)}
+a.svc:hover .arw{transform:translate(3px,-3px)}
+@media(max-width:760px){.svclist{grid-template-columns:1fr}}
 /* ---------- pillars ---------- */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .pillar{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 32px 30px;display:flex;flex-direction:column;gap:18px;transition:transform .45s cubic-bezier(.2,.7,.3,1),border-color .3s}
@@ -251,10 +265,13 @@ footer{padding:88px 0 28px}
   <section id="services">
     <div class="wrap">
       <div class="shead rv">
-        <h2>What we do</h2>
+        <h2>Big-picture thinking.<br>Down-to-the-detail design.</h2>
         <span class="eyebrow">Services</span>
       </div>
-      <div class="pillars" id="pillars"></div>
+      <div class="svcintro rv">
+        <p>From brand development and visual identity to websites, packaging, campaigns, print, and marketing communications, every project starts with the brief. We work with you to define the objective, or redefine it, before the design begins.</p>
+      </div>
+      <div class="svclist" id="pillars"></div>
     </div>
   </section>
 
@@ -346,15 +363,12 @@ const PROJECTS = [
 ];
 
 const PILLARS = [
-  {t:"Brand Strategy &amp; Identity", c:"#eb572a",
-   lede:"We work out what will move your audience, then build the identity that carries it, with rules that keep it consistent after we hand it off.",
-   items:[["Positioning &amp; messaging",""],["Naming",""],["Identity systems",""],["Guidelines &amp; rollout",""]]},
-  {t:"Campaigns &amp; Publications", c:"#46252d",
-   lede:"Reports, event materials and product literature that hold one message together across many pieces and many months. Managed through to press.",
-   items:[["Event &amp; campaign materials",""],["Reports &amp; publications",""],["Product literature &amp; sell sheets",""],["Print production",""]]},
-  {t:"Websites &amp; Digital", c:"#693743",
-   lede:"Sites organized around what your audience needs to decide. We plan the content before the design.",
-   items:[["Content structure",""],["Design &amp; build",""],["Ongoing support",""]]}
+  {t:"Brand Strategy &amp; Identity", d:"Positioning, messaging, naming, logos, visual identity and brand guidelines.", href:"work-logos.html"},
+  {t:"Marketing &amp; Campaigns", d:"Advertising, fundraising, product launches, events, trade shows and sales collateral.", href:"work-advertising.html"},
+  {t:"Websites &amp; Digital", d:"Content development, UX/UI, website design and digital communications.", href:"work-cryoxtract.html"},
+  {t:"Publications &amp; Print", d:"Annual reports, brochures, editorial design, product literature and direct mail.", href:"work-cambridge-montessori-school.html"},
+  {t:"Packaging &amp; Product Design", d:"Packaging design, product branding, labeling and retail communications.", href:"work-standard-and-poors.html"},
+  {t:"Production Management", d:"I&rsquo;ve managed print since the days of paste-up and mechanicals. Vendor coordination, estimating, digital, offset and large-format printing, and press supervision.", href:"work.html"}
 ];
 
 const QUOTES = [
@@ -362,13 +376,10 @@ const QUOTES = [
   {t:"Virginia was a joy to work with and made sure all our assets were delivered on time and on budget. Her skills and deep experience in layout and design and talent for finding compelling visual motifs for complex ideas and concepts (like “cybersecurity” and “Internet of Things”) were invaluable.", w:"Paul F. Roberts · Publisher, The Security Ledger"}
 ];
 
-document.getElementById('pillars').innerHTML = PILLARS.map(p=>`
-  <a class="pillar rv" href="work.html">
-    <div class="ptop"><span class="swatch" style="background:${p.c}"></span><h3>${p.t}</h3></div>
-    <p class="lede">${p.lede}</p>
-    <ul>${p.items.map(i=>`<li><span>${i[0]}</span><span>${i[1]}</span></li>`).join('')}</ul>
-    <span class="plink">See how this works <span class="arw">↗</span></span>
-  </a>`).join('');
+document.getElementById('pillars').innerHTML = PILLARS.map((p,i)=>{
+  const inner = `<span class="num">0${i+1}</span><h3>${p.t}</h3><p>${p.d}</p>` + (p.href ? `<span class="svclink">See the work <span class="arw">&#8599;</span></span>` : '');
+  return p.href ? `<a class="svc rv" href="${p.href}">${inner}</a>` : `<div class="svc rv">${inner}</div>`;
+}).join('');
 
 const grid = document.getElementById('grid');
 grid.innerHTML = PROJECTS.map(p=>`
