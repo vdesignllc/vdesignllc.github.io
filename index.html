@@ -142,13 +142,14 @@ a.svc:hover .arw{transform:translate(3px,-3px)}
 
 
 /* ---- clients: eggplant band, knocked-out type ---- */
-#clients{background:var(--ink);color:#f3ece9;padding-top:112px;padding-bottom:112px}
+#clients{background:var(--ink);color:#f3ece9;padding-top:88px;padding-bottom:88px;margin:0 var(--pad);border-radius:28px}
+@media(min-width:1100px){#clients .clientcols{columns:4;column-gap:36px}}
 #clients .shead h2{color:#fdfbfa}
 #clients .eyebrow{color:rgba(243,236,233,.66)}
 #clients .clientcols{color:#f3ece9}
 #clients .clientnote{color:rgba(243,236,233,.70)}
 #clients .clientcols a.cl{color:#fdfbfa;border-bottom:1px solid rgba(235,87,42,.55);padding-bottom:1px;transition:color .25s,border-color .25s}
-#clients .clientcols a.cl::after{content:" \2197";font-size:.7em;color:#eb572a;opacity:.85}
+#clients .clientcols a.cl::after{content:"\00a0\2197";font-size:.7em;color:#eb572a;opacity:.85}
 #clients .clientcols a.cl:hover{color:#eb572a;border-bottom-color:#eb572a}
 .clientcols{columns:3;column-gap:46px;font-family:'Newsreader',Georgia,serif;font-weight:400;
   font-size:18px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
